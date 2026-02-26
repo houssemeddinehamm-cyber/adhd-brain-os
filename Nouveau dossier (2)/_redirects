@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects
+# Pretty URLs
+/success  /success.html  200

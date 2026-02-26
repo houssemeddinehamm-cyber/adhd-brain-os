@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 Payment Successful — Download ADHD Brain OS Pro</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#050510;color:#e2e8f0;min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+
+.confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:100}
+
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px;position:relative}
+.page::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(124,58,237,0.12) 0%,transparent 70%);pointer-events:none}
+
+.card{max-width:600px;width:100%;background:#111128;border:1px solid rgba(255,255,255,0.06);border-radius:24px;padding:48px;text-align:center;position:relative;z-index:1;animation:slideUp .6s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+.success-icon{width:80px;height:80px;border-radius:50%;background:rgba(16,185,129,0.12);border:2px solid #10b981;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:2.5rem;animation:popIn .5s ease .2s both}
+@keyframes popIn{from{transform:scale(0)}70%{transform:scale(1.15)}to{transform:scale(1)}}
+
+.card h1{font-size:2rem;font-weight:900;margin-bottom:8px;background:linear-gradient(135deg,#a78bfa,#3b82f6,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.card .subtitle{color:#94a3b8;font-size:1rem;margin-bottom:32px;line-height:1.6}
+
+.download-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 40px;background:#7c3aed;color:#fff;border:none;border-radius:14px;font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .3s;text-decoration:none;box-shadow:0 8px 40px rgba(124,58,237,0.3);position:relative;overflow:hidden}
+.download-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0.15),transparent);opacity:0;transition:opacity .3s}
+.download-btn:hover{background:#6d28d9;transform:translateY(-3px);box-shadow:0 16px 60px rgba(124,58,237,0.4)}
+.download-btn:hover::after{opacity:1}
+.download-btn:active{transform:translateY(-1px)}
+.download-btn .dl-icon{font-size:1.4rem}
+
+.steps{text-align:left;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px;margin-top:32px}
+.steps h3{font-size:1rem;font-weight:700;margin-bottom:16px;color:#a78bfa}
+.step{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.step:last-child{border-bottom:none}
+.step-num{width:28px;height:28px;border-radius:50%;background:rgba(124,58,237,0.15);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#7c3aed;flex-shrink:0}
+.step p{font-size:.9rem;color:#94a3b8;line-height:1.5}
+.step p strong{color:#e2e8f0}
+
+.support-box{margin-top:24px;padding:16px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15);border-radius:12px}
+.support-box p{font-size:.85rem;color:#94a3b8}
+.support-box a{color:#3b82f6;text-decoration:none;font-weight:600}
+.support-box a:hover{text-decoration:underline}
+
+.back-link{display:inline-block;margin-top:24px;color:#64748b;font-size:.85rem;text-decoration:none;transition:color .3s}
+.back-link:hover{color:#a78bfa}
+
+.error-state{display:none}
+.error-state .error-icon{font-size:3rem;margin-bottom:16px}
+.error-state h2{font-size:1.5rem;margin-bottom:8px;color:#ef4444}
+.error-state p{color:#94a3b8;margin-bottom:24px}
+.error-state .btn-back{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#e2e8f0;text-decoration:none;font-weight:600;transition:all .3s}
+.error-state .btn-back:hover{border-color:#7c3aed;background:rgba(124,58,237,0.1)}
+
+.receipt-info{display:flex;gap:16px;justify-content:center;margin-top:20px;margin-bottom:24px;flex-wrap:wrap}
+.receipt-item{padding:8px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;font-size:.8rem}
+.receipt-item .label{color:#64748b;font-size:.7rem;text-transform:uppercase;letter-spacing:1px}
+.receipt-item .value{font-weight:700;font-family:'Space Grotesk',sans-serif;margin-top:2px}
+.receipt-item .value.green{color:#10b981}
+
+@media(max-width:600px){
+  .card{padding:32px 24px}
+  .card h1{font-size:1.6rem}
+  .download-btn{width:100%;justify-content:center;padding:16px}
+  .receipt-info{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+<div class="page">
+  <!-- SUCCESS STATE -->
+  <div class="card" id="successState">
+    <div class="success-icon">✅</div>
+    <h1>Payment Successful!</h1>
+    <p class="subtitle">Thank you for purchasing ADHD Brain OS Pro! Your brain is about to get a serious upgrade. 🧠✨</p>
+
+    <div class="receipt-info">
+      <div class="receipt-item">
+        <div class="label">Product</div>
+        <div class="value">Brain OS Pro</div>
+      </div>
+      <div class="receipt-item">
+        <div class="label">Amount Paid</div>
+        <div class="value green">$29.00</div>
+      </div>
+      <div class="receipt-item">
+        <div class="label">License</div>
+        <div class="value">Lifetime ♾️</div>
+      </div>
+    </div>
+
+    <a href="ADHD-Brain-OS-Pro.html" download="ADHD-Brain-OS-Pro.html" class="download-btn" id="downloadBtn">
+      <span class="dl-icon">📥</span>
+      Download Your Copy
+    </a>
+
+    <div class="steps">
+      <h3>🚀 Quick Start Guide</h3>
+      <div class="step">
+        <div class="step-num">1</div>
+        <p><strong>Click the download button</strong> above to save the file to your computer</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p><strong>Double-click the file</strong> to open it in Chrome, Firefox, Safari, or Edge</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p><strong>Start organizing your brain!</strong> All data saves locally. Works 100% offline.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <p><strong>Bookmark the file</strong> for easy daily access. You can also install it as a PWA.</p>
+      </div>
+    </div>
+
+    <div class="support-box">
+      <p>📧 Need help? Email us at <a href="mailto:hello@adhdbrainos.com">hello@adhdbrainos.com</a><br>We respond within 24 hours. You also have a 30-day money-back guarantee.</p>
+    </div>
+
+    <a href="index.html" class="back-link">← Back to homepage</a>
+  </div>
+
+  <!-- ERROR STATE (no session_id) -->
+  <div class="card error-state" id="errorState">
+    <div class="error-icon">🤔</div>
+    <h2>No Purchase Found</h2>
+    <p>It looks like you haven't completed a purchase yet. Please go back and click the buy button to get ADHD Brain OS Pro.</p>
+    <a href="index.html#pricing" class="btn-back">← Go to Pricing</a>
+  </div>
+</div>
+
+<script>
+// Check for session_id
+const params = new URLSearchParams(window.location.search);
+const sessionId = params.get('session_id');
+
+if (!sessionId) {
+  document.getElementById('successState').style.display = 'none';
+  document.getElementById('errorState').style.display = 'block';
+} else {
+  // Track download click
+  document.getElementById('downloadBtn').addEventListener('click', function() {
+    this.innerHTML = '<span class="dl-icon">✅</span> Downloaded! Check your downloads folder';
+    this.style.background = '#10b981';
+    setTimeout(() => {
+      this.innerHTML = '<span class="dl-icon">📥</span> Download Again';
+      this.style.background = '#7c3aed';
+    }, 4000);
+  });
+
+  // Confetti animation
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const confettiColors = ['#7c3aed','#3b82f6','#10b981','#f59e0b','#ef4444','#ec4899','#a78bfa','#34d399'];
+  const confetti = [];
+
+  for (let i = 0; i < 150; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 10 + 5,
+      h: Math.random() * 6 + 3,
+      color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+      speed: Math.random() * 3 + 2,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.1,
+      drift: (Math.random() - 0.5) * 2,
+      opacity: 1
+    });
+  }
+
+  let frame = 0;
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    frame++;
+
+    confetti.forEach(c => {
+      c.y += c.speed;
+      c.x += c.drift + Math.sin(c.angle) * 0.5;
+      c.angle += c.spin;
+
+      if (frame > 120) c.opacity = Math.max(0, c.opacity - 0.008);
+
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.angle);
+      ctx.globalAlpha = c.opacity;
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      ctx.restore();
+    });
+
+    if (confetti.some(c => c.opacity > 0 && c.y < canvas.height + 50)) {
+      requestAnimationFrame(animateConfetti);
+    }
+  }
+  animateConfetti();
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+}
+</script>
+</body>
+</html>

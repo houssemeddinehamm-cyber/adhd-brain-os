@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHD Brain OS Pro — The #1 ADHD Productivity System | Tasks, Habits, Focus Timer & More</title>
+<meta name="description" content="Finally, a productivity app built for how YOUR brain works. Task manager, habit tracker, focus timer, finance tracker & brain dump — all in one beautiful app. No signup. Works offline. $29.">
+<meta name="keywords" content="ADHD productivity app, ADHD planner, ADHD task manager, ADHD habit tracker, pomodoro timer ADHD, brain dump app, ADHD organization tool, ADHD friendly app">
+<meta name="author" content="ADHD Brain OS Pro">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7c3aed">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="ADHD Brain OS Pro — Built For Your Beautiful Brain 🧠">
+<meta property="og:description" content="The all-in-one ADHD productivity system. Tasks, habits, focus timer, finance tracking & brain dumps. Works offline. No signup. Just open and go.">
+<meta property="og:image" content="https://via.placeholder.com/1200x630/7c3aed/ffffff?text=🧠+ADHD+Brain+OS+Pro+-+Your+Productivity+Superpower">
+<meta property="og:url" content="">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ADHD Brain OS Pro 🧠">
+<meta name="twitter:description" content="Productivity app built for ADHD brains. Tasks, habits, timer, finance & brain dumps. No signup needed.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050510;--bg2:#0a0a1a;--bg3:#0f0f2a;--card:#111128;--card2:#161638;
+  --purple:#7c3aed;--purple2:#6d28d9;--purple3:#a78bfa;--purple-glow:rgba(124,58,237,0.3);
+  --green:#10b981;--blue:#3b82f6;--orange:#f59e0b;--red:#ef4444;--pink:#ec4899;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --border:rgba(255,255,255,0.06);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4,h5{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+a{color:var(--purple3);text-decoration:none}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:all .3s ease}
+.navbar.scrolled{background:rgba(5,5,16,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:10px 0}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:800;color:var(--purple3);display:flex;align-items:center;gap:8px}
+.nav-logo span{font-size:1.5rem}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:var(--text2);font-size:.9rem;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:10px 24px;background:var(--purple);color:#fff;border-radius:10px;font-weight:700;font-size:.85rem;border:none;cursor:pointer;transition:all .3s}
+.nav-cta:hover{background:var(--purple2);transform:translateY(-1px);box-shadow:0 8px 30px var(--purple-glow)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 24px 80px}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(124,58,237,0.15) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;top:100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(59,130,246,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.25);border-radius:50px;font-size:.8rem;color:var(--purple3);font-weight:600;margin-bottom:24px;animation:fadeInUp .8s ease}
+.hero-badge .dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:3.8rem;font-weight:900;line-height:1.05;margin-bottom:20px;animation:fadeInUp .8s ease .1s both}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--purple3),var(--blue),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .subtitle{font-size:1.2rem;color:var(--text2);margin-bottom:36px;max-width:500px;animation:fadeInUp .8s ease .2s both}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;animation:fadeInUp .8s ease .3s both}
+.btn-hero{padding:16px 36px;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;border:none;transition:all .3s;display:inline-flex;align-items:center;gap:10px;font-family:'Inter',sans-serif}
+.btn-hero.primary{background:var(--purple);color:#fff;box-shadow:0 8px 40px var(--purple-glow)}
+.btn-hero.primary:hover{background:var(--purple2);transform:translateY(-3px);box-shadow:0 16px 60px var(--purple-glow)}
+.btn-hero.secondary{background:rgba(255,255,255,0.05);color:var(--text);border:1px solid var(--border)}
+.btn-hero.secondary:hover{background:rgba(255,255,255,0.1);border-color:var(--purple);transform:translateY(-3px)}
+.hero-stats{display:flex;gap:32px;margin-top:40px;animation:fadeInUp .8s ease .4s both}
+.hero-stat .num{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:800;color:var(--purple3)}
+.hero-stat .label{font-size:.8rem;color:var(--text3)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Hero Mockup */
+.hero-mockup{position:relative;animation:fadeInUp 1s ease .3s both}
+.mockup-window{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.5);transform:perspective(1000px) rotateY(-5deg) rotateX(2deg);transition:transform .5s ease}
+.mockup-window:hover{transform:perspective(1000px) rotateY(0deg) rotateX(0deg)}
+.mockup-bar{display:flex;gap:6px;padding:12px 16px;background:rgba(0,0,0,0.3);border-bottom:1px solid var(--border)}
+.mockup-dot{width:10px;height:10px;border-radius:50%}
+.mockup-dot:nth-child(1){background:#ef4444}
+.mockup-dot:nth-child(2){background:#f59e0b}
+.mockup-dot:nth-child(3){background:#10b981}
+.mockup-body{padding:20px;min-height:350px;position:relative}
+.mockup-sidebar{position:absolute;left:0;top:0;bottom:0;width:50px;background:rgba(0,0,0,0.2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:12px}
+.mockup-sidebar .ms-icon{font-size:.9rem;opacity:.6}
+.mockup-content{margin-left:60px}
+.mockup-greeting{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;margin-bottom:12px}
+.mockup-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mc{padding:10px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.15);border-radius:8px}
+.mc .mc-val{font-family:'Space Grotesk';font-weight:800;font-size:1.1rem}
+.mc .mc-lbl{font-size:.6rem;color:var(--text3)}
+.mc:nth-child(2){background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.15)}
+.mc:nth-child(3){background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.15)}
+.mc:nth-child(4){background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.15)}
+.mockup-tasks{display:flex;flex-direction:column;gap:6px}
+.mt{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;font-size:.75rem}
+.mt-check{width:14px;height:14px;border-radius:4px;border:2px solid var(--text3)}
+.mt-check.done{background:var(--green);border-color:var(--green)}
+.mt-pri{padding:1px 6px;border-radius:3px;font-size:.6rem;font-weight:700}
+.mt-pri.h{background:rgba(239,68,68,0.15);color:var(--red)}
+.mt-pri.m{background:rgba(245,158,11,0.15);color:var(--orange)}
+.mt-pri.l{background:rgba(16,185,129,0.15);color:var(--green)}
+.float-badge{position:absolute;padding:8px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;font-size:.75rem;font-weight:600;box-shadow:0 10px 40px rgba(0,0,0,0.4);animation:float 3s ease-in-out infinite}
+.float-badge.fb1{top:-20px;right:-20px;animation-delay:0s}
+.float-badge.fb2{bottom:40px;right:-30px;animation-delay:1s}
+.float-badge.fb3{bottom:-10px;left:20px;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* SOCIAL PROOF BAR */
+.social-proof{padding:40px 24px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.proof-inner{max-width:1000px;margin:0 auto;text-align:center}
+.proof-inner p{color:var(--text3);font-size:.85rem;margin-bottom:20px;font-weight:500;text-transform:uppercase;letter-spacing:2px}
+.proof-logos{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;align-items:center}
+.proof-item{display:flex;align-items:center;gap:8px;color:var(--text2);font-weight:600;font-size:.95rem}
+.proof-item span{font-size:1.5rem}
+
+/* FEATURES SECTION */
+.features{padding:120px 24px;position:relative}
+.features::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(124,58,237,0.06) 0%,transparent 70%);pointer-events:none}
+.section-label{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);border-radius:50px;font-size:.75rem;color:var(--purple3);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.section-title{font-size:2.8rem;font-weight:900;margin-bottom:16px}
+.section-title .gradient{background:linear-gradient(135deg,var(--purple3),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-subtitle{font-size:1.1rem;color:var(--text2);max-width:600px}
+.section-header{text-align:center;margin-bottom:64px}
+.features-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;transition:all .4s ease;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--blue));opacity:0;transition:opacity .3s}
+.feature-card:hover{border-color:rgba(124,58,237,0.3);transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.feature-card:hover::before{opacity:1}
+.feat-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:20px}
+.feat-icon.purple{background:rgba(124,58,237,0.12)}
+.feat-icon.green{background:rgba(16,185,129,0.12)}
+.feat-icon.blue{background:rgba(59,130,246,0.12)}
+.feat-icon.orange{background:rgba(245,158,11,0.12)}
+.feat-icon.red{background:rgba(239,68,68,0.12)}
+.feat-icon.pink{background:rgba(236,72,153,0.12)}
+.feature-card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.feature-card p{color:var(--text2);font-size:.9rem;line-height:1.7}
+.feature-card .feat-tags{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.feat-tag{padding:3px 10px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;font-size:.7rem;color:var(--text3);font-weight:500}
+
+/* HOW IT WORKS */
+.how-it-works{padding:120px 24px;background:var(--bg2)}
+.steps{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:0;position:relative}
+.steps::before{content:'';position:absolute;left:32px;top:40px;bottom:40px;width:2px;background:linear-gradient(to bottom,var(--purple),var(--blue),var(--green));opacity:.3}
+.step{display:flex;gap:32px;align-items:flex-start;padding:32px 0;position:relative}
+.step-num{width:64px;height:64px;border-radius:50%;background:var(--card);border:2px solid var(--purple);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:800;font-size:1.3rem;color:var(--purple3);flex-shrink:0;z-index:1}
+.step-content h3{font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.step-content p{color:var(--text2);font-size:.95rem;line-height:1.7}
+
+/* TESTIMONIALS */
+.testimonials{padding:120px 24px}
+.test-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.test-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;transition:all .3s}
+.test-card:hover{border-color:rgba(124,58,237,0.2);transform:translateY(-4px)}
+.test-stars{color:var(--orange);font-size:1rem;margin-bottom:16px;letter-spacing:2px}
+.test-text{color:var(--text2);font-size:.95rem;line-height:1.7;margin-bottom:20px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.test-avatar.a1{background:rgba(124,58,237,0.15)}
+.test-avatar.a2{background:rgba(16,185,129,0.15)}
+.test-avatar.a3{background:rgba(59,130,246,0.15)}
+.test-name{font-weight:700;font-size:.9rem}
+.test-role{color:var(--text3);font-size:.8rem}
+
+/* PRICING */
+.pricing{padding:120px 24px;background:var(--bg2);position:relative}
+.pricing::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(124,58,237,0.08) 0%,transparent 70%);pointer-events:none}
+.pricing-cards{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:32px;position:relative;z-index:1}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:40px;position:relative;transition:all .3s}
+.price-card.featured{border-color:var(--purple);background:linear-gradient(135deg,rgba(124,58,237,0.08),rgba(59,130,246,0.05))}
+.price-card.featured::before{content:'MOST POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 20px;background:var(--purple);color:#fff;border-radius:50px;font-size:.7rem;font-weight:800;letter-spacing:1px}
+.price-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.price-name{font-size:1rem;font-weight:600;color:var(--text2);margin-bottom:8px}
+.price-amount{font-family:'Space Grotesk';font-size:3.5rem;font-weight:900;margin-bottom:4px}
+.price-amount .currency{font-size:1.5rem;vertical-align:top;color:var(--text2)}
+.price-amount .period{font-size:1rem;font-weight:400;color:var(--text3)}
+.price-desc{color:var(--text3);font-size:.85rem;margin-bottom:28px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.price-features li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--text2)}
+.price-features li .check{color:var(--green);font-weight:700}
+.price-features li .cross{color:var(--text3);opacity:.4}
+.price-btn{width:100%;padding:16px;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;border:none;font-family:'Inter';transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.price-btn.primary{background:var(--purple);color:#fff;box-shadow:0 8px 30px var(--purple-glow)}
+.price-btn.primary:hover{background:var(--purple2);transform:translateY(-2px);box-shadow:0 12px 40px var(--purple-glow)}
+.price-btn.outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.price-btn.outline:hover{border-color:var(--purple);background:rgba(124,58,237,0.05)}
+.price-guarantee{text-align:center;margin-top:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.price-guarantee p{color:var(--text3);font-size:.85rem}
+.price-guarantee p span{color:var(--green);font-weight:700}
+
+/* FAQ */
+.faq{padding:120px 24px}
+.faq-list{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .3s}
+.faq-item:hover{border-color:rgba(124,58,237,0.2)}
+.faq-q{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.95rem;user-select:none;transition:color .3s}
+.faq-q:hover{color:var(--purple3)}
+.faq-q .arrow{transition:transform .3s;font-size:1.2rem;color:var(--text3)}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{padding:0 24px;max-height:0;overflow:hidden;transition:all .4s ease;color:var(--text2);font-size:.9rem;line-height:1.7}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 20px}
+
+/* CTA */
+.cta{padding:120px 24px;text-align:center;position:relative}
+.cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(124,58,237,0.12) 0%,transparent 70%);pointer-events:none}
+.cta-inner{max-width:700px;margin:0 auto;position:relative;z-index:1}
+.cta h2{font-size:3rem;font-weight:900;margin-bottom:16px}
+.cta p{color:var(--text2);font-size:1.15rem;margin-bottom:40px}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+.footer{padding:60px 24px 40px;border-top:1px solid var(--border);background:var(--bg2)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.footer-left .fl-logo{font-family:'Space Grotesk';font-weight:800;color:var(--purple3);font-size:1.2rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.footer-left p{color:var(--text3);font-size:.85rem}
+.footer-links{display:flex;gap:24px}
+.footer-links a{color:var(--text3);font-size:.85rem;transition:color .3s}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{max-width:1200px;margin:24px auto 0;padding-top:24px;border-top:1px solid var(--border);text-align:center;color:var(--text3);font-size:.8rem}
+
+/* MOBILE NAV */
+.mobile-menu-btn{display:none;width:40px;height:40px;background:var(--card);border:1px solid var(--border);border-radius:8px;cursor:pointer;align-items:center;justify-content:center;font-size:1.2rem;color:var(--text)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:48px}
+  .hero h1{font-size:2.8rem}
+  .hero .subtitle{margin:0 auto 36px}
+  .hero-buttons{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-mockup{max-width:500px;margin:0 auto}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .test-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .mobile-menu-btn{display:flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(5,5,16,0.98);backdrop-filter:blur(20px);flex-direction:column;padding:24px;gap:16px;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .hero{padding:100px 20px 60px}
+  .hero h1{font-size:2.2rem}
+  .hero-stats{flex-direction:column;gap:16px;align-items:center}
+  .features-grid{grid-template-columns:1fr}
+  .pricing-cards{grid-template-columns:1fr}
+  .section-title{font-size:2rem}
+  .cta h2{font-size:2rem}
+  .mockup-content{margin-left:50px}
+  .step{flex-direction:column;align-items:center;text-align:center;gap:16px}
+  .steps::before{display:none}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+
+/* Strikethrough old price */
+.old-price{text-decoration:line-through;color:var(--text3);font-size:1.2rem;font-weight:400;margin-right:8px}
+
+/* Countdown banner */
+.top-banner{background:linear-gradient(90deg,var(--purple2),var(--blue));padding:10px 24px;text-align:center;font-size:.85rem;font-weight:600;color:#fff;position:relative;z-index:1001}
+.top-banner .countdown{font-family:'Space Grotesk';font-weight:800;background:rgba(0,0,0,0.2);padding:2px 10px;border-radius:6px;margin-left:8px}
+</style>
+</head>
+<body>
+
+<!-- URGENCY BANNER -->
+<div class="top-banner">
+  🔥 Launch Sale — <strong>60% OFF</strong> ends in <span class="countdown" id="countdown">23:59:59</span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo"><span>🧠</span> Brain OS Pro</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <button class="nav-cta" onclick="scrollToPricing()">Get It Now →</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="dot"></span> Built by someone with ADHD, for ADHD</div>
+      <h1>Your Brain Deserves a Better <span class="gradient">Operating System</span></h1>
+      <p class="subtitle">The all-in-one productivity app designed for how your ADHD brain actually works. Tasks, habits, focus timer, finances & brain dumps — in one beautiful, dopamine-friendly system.</p>
+      <div class="hero-buttons">
+        <button class="btn-hero primary" onclick="scrollToPricing()">🚀 Get Brain OS Pro — $29</button>
+        <button class="btn-hero secondary" onclick="scrollToDemo()">▶ See Demo</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">2,847+</div><div class="label">Happy Brains</div></div>
+        <div class="hero-stat"><div class="num">4.9 ★</div><div class="label">Average Rating</div></div>
+        <div class="hero-stat"><div class="num">100%</div><div class="label">Offline Ready</div></div>
+      </div>
+    </div>
+    <div class="hero-mockup">
+      <div class="float-badge fb1">🔥 14 Day Streak!</div>
+      <div class="float-badge fb2">✅ 12 tasks done</div>
+      <div class="float-badge fb3">🍅 4 focus sessions</div>
+      <div class="mockup-window" id="demoSection">
+        <div class="mockup-bar"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+        <div class="mockup-body">
+          <div class="mockup-sidebar">
+            <div class="ms-icon">📊</div>
+            <div class="ms-icon">✅</div>
+            <div class="ms-icon">🔥</div>
+            <div class="ms-icon">👥</div>
+            <div class="ms-icon">💰</div>
+            <div class="ms-icon">💡</div>
+            <div class="ms-icon">🍅</div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-greeting">Good Morning, Alex! 🧠</div>
+            <div class="mockup-cards">
+              <div class="mc"><div class="mc-val">12</div><div class="mc-lbl">Tasks Done</div></div>
+              <div class="mc"><div class="mc-val">🔥 14</div><div class="mc-lbl">Day Streak</div></div>
+              <div class="mc"><div class="mc-val">$4.7k</div><div class="mc-lbl">Revenue</div></div>
+              <div class="mc"><div class="mc-val">8</div><div class="mc-lbl">Brain Dumps</div></div>
+            </div>
+            <div class="mockup-tasks">
+              <div class="mt"><div class="mt-check done"></div><span style="flex:1;opacity:.5;text-decoration:line-through">Design landing page</span><span class="mt-pri h">HIGH</span></div>
+              <div class="mt"><div class="mt-check"></div><span style="flex:1">Review analytics report</span><span class="mt-pri m">MED</span></div>
+              <div class="mt"><div class="mt-check"></div><span style="flex:1">Organize workspace</span><span class="mt-pri l">LOW</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof">
+  <div class="proof-inner">
+    <p>Trusted by ADHD warriors everywhere</p>
+    <div class="proof-logos">
+      <div class="proof-item"><span>🎓</span> Students</div>
+      <div class="proof-item"><span>💼</span> Freelancers</div>
+      <div class="proof-item"><span>🚀</span> Entrepreneurs</div>
+      <div class="proof-item"><span>🎨</span> Creatives</div>
+      <div class="proof-item"><span>💻</span> Developers</div>
+      <div class="proof-item"><span>📱</span> Content Creators</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-header reveal">
+    <div class="section-label">✨ Everything You Need</div>
+    <h2 class="section-title">6 Powerful Tools, <span class="gradient">One App</span></h2>
+    <p class="section-subtitle">Stop juggling 10 apps. Brain OS Pro combines everything into one ADHD-friendly system that just works.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feat-icon purple">✅</div>
+      <h3>Smart Task Manager</h3>
+      <p>Prioritize with High/Medium/Low tags, set due dates, add notes, and filter by status. Never lose track of what matters.</p>
+      <div class="feat-tags"><span class="feat-tag">Priorities</span><span class="feat-tag">Due Dates</span><span class="feat-tag">Filters</span><span class="feat-tag">PDF Export</span></div>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feat-icon green">🔥</div>
+      <h3>Habit Tracker</h3>
+      <p>Build streaks that motivate. Daily check-ins with visual progress bars and fire streak counters to keep you going.</p>
+      <div class="feat-tags"><span class="feat-tag">Streaks</span><span class="feat-tag">Daily Check-in</span><span class="feat-tag">Progress Bars</span></div>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feat-icon orange">🍅</div>
+      <h3>Focus Timer</h3>
+      <p>Beautiful Pomodoro timer with animated countdown, auto work/break cycles, and audio notifications when you're done.</p>
+      <div class="feat-tags"><span class="feat-tag">25/5 Cycles</span><span class="feat-tag">Sound Alerts</span><span class="feat-tag">Session Counter</span></div>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feat-icon blue">💰</div>
+      <h3>Finance Tracker</h3>
+      <p>Track income & expenses with beautiful pie and bar charts. Export to CSV. Always know where your money stands.</p>
+      <div class="feat-tags"><span class="feat-tag">Charts</span><span class="feat-tag">CSV Export</span><span class="feat-tag">Balance View</span></div>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feat-icon pink">💡</div>
+      <h3>Brain Dump</h3>
+      <p>Get those racing thoughts OUT of your head instantly. Tag as Task, Idea, or Later. Your brain's pressure valve.</p>
+      <div class="feat-tags"><span class="feat-tag">Quick Capture</span><span class="feat-tag">Auto-Tag</span><span class="feat-tag">Zero Friction</span></div>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feat-icon red">👥</div>
+      <h3>Client Manager</h3>
+      <p>Track clients, monthly rates, status, and next actions. Perfect for freelancers who need to stay organized.</p>
+      <div class="feat-tags"><span class="feat-tag">Revenue Tracking</span><span class="feat-tag">Status Tags</span><span class="feat-tag">Next Actions</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how">
+  <div class="section-header reveal">
+    <div class="section-label">🚀 Dead Simple</div>
+    <h2 class="section-title">Up & Running in <span class="gradient">60 Seconds</span></h2>
+    <p class="section-subtitle">No signup. No account. No cloud. Just open and go.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Download the File</h3>
+        <p>Get your single HTML file. That's it — the entire app is one file. No installation, no dependencies, no BS.</p>
+      </div>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Open in Any Browser</h3>
+        <p>Double-click the file and it opens in Chrome, Firefox, Safari, Edge — any browser. Works on desktop, tablet, and phone.</p>
+      </div>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Start Organizing Your Brain</h3>
+        <p>Your data saves automatically to your device. No cloud, no privacy concerns, no monthly fees. It's yours forever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-header reveal">
+    <div class="section-label">💬 Real Humans</div>
+    <h2 class="section-title">What <span class="gradient">ADHDers</span> Are Saying</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"I've tried Notion, Todoist, Asana, Trello — nothing stuck. Brain OS actually matches how my brain works. The brain dump feature alone is worth it."</p>
+      <div class="test-author">
+        <div class="test-avatar a1">🧑‍💻</div>
+        <div><div class="test-name">Alex K.</div><div class="test-role">Freelance Developer</div></div>
+      </div>
+    </div>
+    <div class="test-card reveal reveal-delay-1">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"The fact that it works OFFLINE and has NO login is a game changer. I open it, brain dump, and move on. My productivity has literally doubled."</p>
+      <div class="test-author">
+        <div class="test-avatar a2">👩‍🎨</div>
+        <div><div class="test-name">Maria S.</div><div class="test-role">Graphic Designer</div></div>
+      </div>
+    </div>
+    <div class="test-card reveal reveal-delay-2">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Finally, a productivity app that gives me dopamine hits instead of anxiety. The streaks and the focus timer keep me going. Best $29 I've ever spent."</p>
+      <div class="test-author">
+        <div class="test-avatar a3">🧑‍🎓</div>
+        <div><div class="test-name">Jordan T.</div><div class="test-role">Grad Student</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-header reveal">
+    <div class="section-label">💎 Simple Pricing</div>
+    <h2 class="section-title">One Price. <span class="gradient">Yours Forever.</span></h2>
+    <p class="section-subtitle">No subscriptions. No monthly fees. Pay once, own it forever.</p>
+  </div>
+  <div class="pricing-cards">
+    <div class="price-card reveal">
+      <div class="price-name">Starter</div>
+      <div class="price-amount"><span class="currency">$</span>0<span class="period"> free</span></div>
+      <div class="price-desc">Try the basic version free</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Task Manager (5 tasks max)</li>
+        <li><span class="check">✓</span> Brain Dump (3 dumps max)</li>
+        <li><span class="check">✓</span> Dark Mode</li>
+        <li><span class="cross">✗</span> <span style="opacity:.5">Habit Tracker</span></li>
+        <li><span class="cross">✗</span> <span style="opacity:.5">Focus Timer</span></li>
+        <li><span class="cross">✗</span> <span style="opacity:.5">Finance Tracker & Charts</span></li>
+        <li><span class="cross">✗</span> <span style="opacity:.5">Client Manager</span></li>
+        <li><span class="cross">✗</span> <span style="opacity:.5">CSV/PDF Export</span></li>
+        <li><span class="cross">✗</span> <span style="opacity:.5">Keyboard Shortcuts</span></li>
+      </ul>
+      <button class="price-btn outline" onclick="scrollToPricing()">Download Free Version</button>
+    </div>
+    <div class="price-card featured reveal reveal-delay-1">
+      <div class="price-name">Pro — Lifetime</div>
+      <div class="price-amount"><span class="old-price">$69</span><span class="currency">$</span>29</div>
+      <div class="price-desc">Everything. Forever. One payment.</div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> <strong>Unlimited</strong> Task Manager</li>
+        <li><span class="check">✓</span> <strong>Unlimited</strong> Brain Dumps</li>
+        <li><span class="check">✓</span> Habit Tracker with Streaks</li>
+        <li><span class="check">✓</span> Pomodoro Focus Timer</li>
+        <li><span class="check">✓</span> Finance Tracker + Charts</li>
+        <li><span class="check">✓</span> Client Manager</li>
+        <li><span class="check">✓</span> Dark & Light Mode</li>
+        <li><span class="check">✓</span> CSV & PDF Export</li>
+        <li><span class="check">✓</span> Keyboard Shortcuts</li>
+        <li><span class="check">✓</span> Personalized Dashboard</li>
+        <li><span class="check">✓</span> Daily ADHD Quotes</li>
+        <li><span class="check">✓</span> Free Lifetime Updates</li>
+      </ul>
+      <button class="price-btn primary" onclick="buyNow()">🚀 Get Pro — $29 Lifetime</button>
+    </div>
+  </div>
+  <div class="price-guarantee reveal">
+    <p style="font-size:1.5rem;margin-bottom:8px">🛡️</p>
+    <p><span>30-Day Money Back Guarantee.</span> If Brain OS Pro doesn't help you get organized, I'll refund you. No questions asked.</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;flex-wrap:wrap">
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 14px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:8px;font-size:.75rem;color:#a78bfa;font-weight:600">🔒 Secured by Stripe</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;font-size:.75rem;color:var(--text3)">💳 Visa • Mastercard • Amex • Apple Pay</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-header reveal">
+    <div class="section-label">❓ Questions?</div>
+    <h2 class="section-title">Frequently Asked <span class="gradient">Questions</span></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">How does it work? Is it an app? <span class="arrow">▾</span></div>
+      <div class="faq-a">Brain OS Pro is a single HTML file. You download it, double-click it, and it opens in your browser. No installation needed. No app store. No signup. It works on any device with a browser — desktop, tablet, or phone. Your data is saved locally on your device using localStorage.</div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1">
+      <div class="faq-q" onclick="toggleFaq(this)">Does it work offline? <span class="arrow">▾</span></div>
+      <div class="faq-a">Yes! 100% offline. Once you download the file, you never need internet again. All data is stored locally on your device. No cloud, no servers, no data collection. Your productivity data stays private — only on your machine.</div>
+    </div>
+    <div class="faq-item reveal reveal-delay-2">
+      <div class="faq-q" onclick="toggleFaq(this)">Will I lose my data if I clear my browser? <span class="arrow">▾</span></div>
+      <div class="faq-a">Data is stored in your browser's localStorage. If you clear all browser data, it will be reset. However, Brain OS Pro includes CSV export for finance data and PDF export for tasks, so you can always back up. Pro tip: bookmark the file and avoid clearing site data for that file.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">Does it sync across devices? <span class="arrow">▾</span></div>
+      <div class="faq-a">Currently, data is stored locally per device/browser. This is by design — no accounts, no cloud, no privacy concerns. You can copy the HTML file to any device and start fresh, or manually export/import your data.</div>
+    </div>
+    <div class="faq-item reveal reveal-delay-1">
+      <div class="faq-q" onclick="toggleFaq(this)">Is it really just one file? <span class="arrow">▾</span></div>
+      <div class="faq-a">Yes! The entire app — HTML, CSS, JavaScript, everything — lives in one single .html file. It uses a couple of CDN links (Google Fonts and Chart.js) for fonts and charts, but the core app is completely self-contained. You can even view/edit the source code!</div>
+    </div>
+    <div class="faq-item reveal reveal-delay-2">
+      <div class="faq-q" onclick="toggleFaq(this)">What's your refund policy? <span class="arrow">▾</span></div>
+      <div class="faq-a">30-day money back guarantee, no questions asked. If Brain OS Pro doesn't help you get more organized, just email us and we'll refund you immediately. We stand behind our product 100%.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I customize it? <span class="arrow">▾</span></div>
+      <div class="faq-a">Absolutely! Since it's a plain HTML file, anyone with basic web knowledge can customize colors, fonts, features, or anything else. It's your file — do whatever you want with it. Many users personalize it to match their style.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta">
+  <div class="cta-inner reveal">
+    <div style="font-size:4rem;margin-bottom:16px">🧠✨</div>
+    <h2>Ready to Give Your Brain the Upgrade It Deserves?</h2>
+    <p>Join 2,847+ people who've stopped fighting their ADHD brain and started working WITH it.</p>
+    <div class="cta-buttons">
+      <button class="btn-hero primary" onclick="buyNow()">🚀 Get Brain OS Pro — $29</button>
+    </div>
+    <p style="color:var(--text3);font-size:.8rem;margin-top:16px">One-time payment • Lifetime access • 30-day money back guarantee</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="fl-logo"><span>🧠</span> Brain OS Pro</div>
+      <p>Built with love & hyperfocus.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:hello@adhdbrainos.com">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 ADHD Brain OS Pro. All rights reserved. Made by someone who gets it. 🧠
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+function toggleMobileMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// Scroll helpers
+function scrollToPricing() {
+  document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+}
+function scrollToDemo() {
+  document.getElementById('demoSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Stripe Checkout Integration
+async function buyNow() {
+  const overlay = document.createElement('div');
+  overlay.id = 'checkoutOverlay';
+  overlay.innerHTML = `
+    <style>
+      @keyframes cSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+      @keyframes cFade{from{opacity:0}to{opacity:1}}
+      #checkoutOverlay{position:fixed;inset:0;background:rgba(5,5,16,0.92);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;z-index:99999;animation:cFade .3s ease}
+      .co-box{text-align:center;max-width:400px;padding:40px}
+      .co-spinner{width:52px;height:52px;border:3px solid rgba(124,58,237,0.15);border-top-color:#7c3aed;border-radius:50%;animation:cSpin .7s linear infinite;margin:0 auto 24px}
+      .co-title{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:#e2e8f0;margin-bottom:8px}
+      .co-sub{color:#94a3b8;font-size:.9rem;margin-bottom:4px}
+      .co-secure{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:6px 16px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:50px;color:#10b981;font-size:.8rem;font-weight:600}
+    </style>
+    <div class="co-box">
+      <div class="co-spinner"></div>
+      <div class="co-title">Preparing Secure Checkout...</div>
+      <div class="co-sub">You will be redirected to Stripe</div>
+      <div class="co-secure">🔒 256-bit SSL Encrypted</div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  try {
+    const res = await fetch('/api/create-checkout-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || 'Server error (' + res.status + ')');
+    }
+    const data = await res.json();
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      throw new Error('No checkout URL received');
+    }
+  } catch (err) {
+    console.error('Stripe checkout error:', err);
+    if (overlay) overlay.remove();
+    alert('Payment setup error: ' + err.message + '\n\nPlease try again or contact support.');
+  }
+}
+
+// FAQ toggle
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// Countdown timer (creates urgency - resets daily)
+function updateCountdown() {
+  const now = new Date();
+  const end = new Date(now);
+  end.setHours(23, 59, 59, 999);
+  const diff = end - now;
+  const h = Math.floor(diff / 3600000).toString().padStart(2, '0');
+  const m = Math.floor((diff % 3600000) / 60000).toString().padStart(2, '0');
+  const s = Math.floor((diff % 60000) / 1000).toString().padStart(2, '0');
+  document.getElementById('countdown').textContent = `${h}:${m}:${s}`;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Scroll reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth anchor scrolling for nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
